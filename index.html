@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मेरी PDF लाइब्रेरी</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; max-width: 820px; margin: 36px auto; padding: 0 18px; }
+    h1 { text-align: center; margin-bottom: 6px; }
+    p.sub { text-align: center; color: #64748b; margin-bottom: 20px; }
+    input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 18px; box-sizing: border-box; }
+    .card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 12px 16px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .card a { text-decoration: none; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <h1>PDF लाइब्रेरी</h1>
+  <p class="sub">नाम लिखकर खोजें और PDF खोलें या डाउनलोड करें</p>
+  <input type="text" id="search" placeholder="PDF का नाम खोजें..." oninput="renderList()" />
+  <div id="list"></div>
+
+  <script>
+    const pdfFiles = [
+      { title: "PYQ Part 1", file: "pdfs/pyq part 1.pdf" },
+      { title: "PYQ Part 2", file: "pdfs/pyq part 2.pdf" },
+      { title: "PYQ Part 3", file: "pdfs/pyq part 3.pdf" },
+      { title: "PYQ Part 4", file: "pdfs/pyq part 4.pdf" },
+      { title: "SSC CGL 2025 Tier I Solved Papers", file: "pdfs/SSC CGL 2025 TIER I SOLVED PAPERS  PRACTICE BOOK.pdf" },
+      { title: "SSC CHSL 2025 3600 TCS MCQ", file: "pdfs/SSC_CHSL_2025_3600_TCS_MCQ_Chapter_wise_Hindi_Medium_By_@apna_rwa.pdf" }
+    ];
+
+    function renderList() {
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      const el = document.getElementById("list");
+      el.innerHTML = pdfFiles
+        .filter(p => p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q))
+        .map(p => `<div class="card"><span>${p.title}</span><a href="${encodeURI(p.file)}" target="_blank">खोलें</a></div>`)
+        .join("");
+    }
+    renderList();
+  </script>
+</body>
+</html>
