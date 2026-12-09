@@ -1,41 +1,126 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>मेरी PDF लाइब्रेरी</title>
+  <title>गणित PDF लाइब्रेरी</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; max-width: 820px; margin: 36px auto; padding: 0 18px; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; max-width: 900px; margin: 32px auto; padding: 0 18px; }
     h1 { text-align: center; margin-bottom: 6px; }
-    p.sub { text-align: center; color: #64748b; margin-bottom: 20px; }
-    input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 18px; box-sizing: border-box; }
+    .sub { text-align: center; color: #64748b; margin-bottom: 20px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    input { flex: 1; min-width: 220px; padding: 11px 14px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    select { padding: 11px 14px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; }
     .card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; padding: 12px 16px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .meta { font-size: 12px; color: #475569; margin-top: 4px; }
     .card a { text-decoration: none; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
   </style>
 </head>
 <body>
-  <h1>PDF लाइब्रेरी</h1>
-  <p class="sub">नाम लिखकर खोजें और PDF खोलें या डाउनलोड करें</p>
-  <input type="text" id="search" placeholder="PDF का नाम खोजें..." oninput="renderList()" />
+  <h1>गणित PDF लाइब्रेरी</h1>
+  <p class="sub" id="countText">कुल PDF फ़ाइलें लोड हो रही हैं...</p>
+  <div class="controls">
+    <input type="text" id="search" placeholder="PDF का नाम खोजें..." oninput="renderList()" />
+    <select id="category" onchange="renderList()">
+      <option value="ALL">सभी कैटेगरी</option>
+      <option value="Arithmetic">Arithmetic</option>
+      <option value="Advance Math">Advance Math</option>
+      <option value="PYQ">PYQ</option>
+      <option value="अन्य">अन्य</option>
+    </select>
+  </div>
   <div id="list"></div>
 
   <script>
     const pdfFiles = [
-      { title: "PYQ Part 1", file: "pdfs/pyq part 1.pdf" },
-      { title: "PYQ Part 2", file: "pdfs/pyq part 2.pdf" },
-      { title: "PYQ Part 3", file: "pdfs/pyq part 3.pdf" },
-      { title: "PYQ Part 4", file: "pdfs/pyq part 4.pdf" },
-      { title: "SSC CGL 2025 Tier I Solved Papers", file: "pdfs/SSC CGL 2025 TIER I SOLVED PAPERS  PRACTICE BOOK.pdf" },
-      { title: "SSC CHSL 2025 3600 TCS MCQ", file: "pdfs/SSC_CHSL_2025_3600_TCS_MCQ_Chapter_wise_Hindi_Medium_By_@apna_rwa.pdf" }
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams.pdf", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-001-021", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-001-021.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-022-045", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-022-045.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-046-068", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-046-068.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-069-089", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-069-089.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-090-111", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-090-111.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-112-135", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-112-135.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-136-160", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-136-160.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-161-182", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-161-182.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-183-201", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-183-201.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-202-221", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-202-221.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-222-240", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-222-240.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-241-259", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-241-259.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-260-278", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-260-278.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-279-297", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-279-297.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-298-316", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-298-316.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-317-335", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-317-335.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-336-354", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-336-354.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-355-373", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-355-373.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-374-392", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-374-392.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-393-411", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-393-411.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-412-431", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-412-431.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-432-450", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-432-450.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-451-468", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-451-468.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-469-487", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-469-487.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-488-506", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-488-506.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-507-525", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-507-525.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-526-544", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-526-544.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-545-563", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-545-563.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-564-583", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-564-583.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-584-602", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-584-602.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-603-620", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-603-620.pdf", category: "Arithmetic" },
+      { title: "Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-621-623", file: "pdfs/Complete Class Notes Arithmetic Maths Special Batch for SSC & Competitive Exams-621-623.pdf", category: "Arithmetic" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication.pdf", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-001-011", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-001-011.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-012-022", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-012-022.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-023-034", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-023-034.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-035-045", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-035-045.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-046-058", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-046-058.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-059-072", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-059-072.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-073-084", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-073-084.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-085-097", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-085-097.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-098-112", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-098-112.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-113-126", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-113-126.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-127-139", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-127-139.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-140-152", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-140-152.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-153-164", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-153-164.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-165-177", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-165-177.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-178-190", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-178-190.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-191-204", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-191-204.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-205-218", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-205-218.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-219-232", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-219-232.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-233-245", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-233-245.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-246-259", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-246-259.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-260-273", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-260-273.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-274-286", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-274-286.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-287-299", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-287-299.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-300-312", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-300-312.pdf", category: "Advance Math" },
+      { title: "Gagan Sir Advance Maths 2026 Complete Classnotes By @yct publication-313-320", file: "pdfs/Gagan_Sir_Advance_Maths_2026_Complete_Classnotes_By_@yct_publication-313-320.pdf", category: "Advance Math" },
+      { title: "pyq part 1", file: "pdfs/pyq part 1.pdf", category: "PYQ" },
+      { title: "pyq part 2", file: "pdfs/pyq part 2.pdf", category: "PYQ" },
+      { title: "pyq part 3", file: "pdfs/pyq part 3.pdf", category: "PYQ" },
+      { title: "pyq part 4", file: "pdfs/pyq part 4.pdf", category: "PYQ" },
+      { title: "SSC CGL 2025 TIER I SOLVED PAPERS PRACTICE BOOK", file: "pdfs/SSC CGL 2025 TIER I SOLVED PAPERS  PRACTICE BOOK.pdf", category: "PYQ" },
+      { title: "SSC CHSL 2025 3600 TCS MCQ Chapter wise Hindi Medium By @apna rwa", file: "pdfs/SSC_CHSL_2025_3600_TCS_MCQ_Chapter_wise_Hindi_Medium_By_@apna_rwa.pdf", category: "PYQ" }
     ];
 
     function renderList() {
       const q = document.getElementById("search").value.toLowerCase().trim();
-      const el = document.getElementById("list");
-      el.innerHTML = pdfFiles
-        .filter(p => p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q))
-        .map(p => `<div class="card"><span>${p.title}</span><a href="${encodeURI(p.file)}" target="_blank">खोलें</a></div>`)
-        .join("");
+      const cat = document.getElementById("category").value;
+      const filtered = pdfFiles.filter(p => {
+        const matchCat = cat === "ALL" || p.category === cat;
+        const matchText = p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("countText").textContent =
+        दिखाई जा रही हैं:  / कुल:  PDF फ़ाइलें;
+
+      document.getElementById("list").innerHTML = filtered.map(p => 
+        <div class="card">
+          <div>
+            <div><strong></strong></div>
+            <div class="meta">कैटेगरी: </div>
+          </div>
+          <a href="" target="_blank">खोलें</a>
+        </div>
+      ).join("");
     }
     renderList();
   </script>
